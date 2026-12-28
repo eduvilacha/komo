@@ -41,11 +41,25 @@ fieldset{border:0;padding:0;margin:0;grid-column:span 6}legend{font-weight:700;f
 nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}nav a{color:inherit;font-weight:700;min-height:44px;display:flex;align-items:center}
 @media(max-width:680px){#hero .in{grid-template-columns:minmax(0,1fr)}#scale{max-width:320px}}
 </style>
+<style>
+#login{position:fixed;inset:0;z-index:20;background:var(--yolk);overflow:auto;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 24px}
+#login>div{width:100%;max-width:400px}#login img{width:96px;height:96px;border-radius:22px;display:block;margin-bottom:20px}
+#login button{width:100%;min-height:52px;margin-top:12px}#login p{margin-top:10px}#gin,#gin2{display:flex;align-items:center;justify-content:center;gap:10px}
+#gin,#gin2{background:#fff;color:#1f1f1f;border-color:#1f1f1f}button:disabled{opacity:.6}#login .plain{border:0;text-decoration:underline;font-weight:500;margin-top:4px}
+#acct{margin-top:8px}#acct .row{margin:8px 0 0}
+</style>
+<div id="login" role="dialog" aria-label="Entrar" hidden><div><img src="icono-180.png" alt=""><h1>Mi plan de alimentación</h1>
+<p>Entra para tener tu plan, tus pesos y tu despensa en cualquier aparato.</p>
+<button id="gin" type="button" disabled><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.200-3.100-.400-4.500H24v9h12.900c-.600 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg> Entrar con Google</button>
+<p id="lerr" role="status" style="font-weight:700"></p>
+<button id="skip" type="button" class="plain">Usar sin cuenta, solo en este aparato</button>
+<p class="small">Al entrar, aceptas que se guarden tu nombre y correo de Google y lo que apuntes aquí: peso, altura, alergias, comidas y despensa. Se usa solo para que la app funcione. Se guarda en Firebase, de Google, con la base de datos en Europa. Otros usuarios no pueden verlo; quien administra la app sí podría. Puedes borrarlo todo desde la pestaña «Yo». Solo para mayores de 18 años.</p></div></div>
 <section id="hero" class="band" data-t="yo"><div class="in">
 <div>
 <h1>Tu plan de alimentación</h1>
 <p id="ex" class="small">Los datos que ves son de ejemplo. Cámbialos por los tuyos y todo se recalcula.</p>
 <p id="sync" class="small" role="status"></p>
+<div id="acct" class="small"></div>
 <div id="clash" hidden><p><b>Ya tienes datos guardados en tu cuenta.</b> ¿Con cuáles te quedas? Los otros se borran.</p><div class="row" style="margin-bottom:0"><button type="button" class="main" id="useCloud">Los de mi cuenta</button><button type="button" id="useHere">Los de este aparato</button></div></div>
 <form id="f" autocomplete="off">
 <label class="w6">Quiero<select id="aim"><option value="lose">Perder peso</option><option value="keep">Mantener mi peso</option><option value="gain">Ganar peso</option></select></label>
@@ -183,7 +197,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}nav a{color:inherit;fo
 <p>Es una estimación para adultos sanos y no sustituye a un médico o dietista. No intentes perder peso si estás embarazada o dando el pecho sin hablarlo con tu médico. Consulta también antes si tienes diabetes, una enfermedad renal, cardiaca o digestiva, o tomas medicación.</p>
 <p>Si has perdido peso sin querer, o comer te genera angustia, habla con tu médico antes de seguir un plan.</p>
 <p>Con alergia o celiaquía, revisa siempre la etiqueta y las trazas. Entrenar fuerza 2 o 3 días por semana ayuda a cuidar el músculo, tanto si pierdes como si ganas peso.</p>
-<p class="small">Cálculo: fórmula de Mifflin-St Jeor por actividad, con el ajuste del ritmo elegido. Al perder peso se resta como mucho un 23 % de lo que gastas y nunca se baja de 1.500 kcal en hombres, 1.300 en mujeres ni de lo que tu cuerpo gasta en reposo. Proteína: 1,8 g por kilo. Grasa: 28 % de las calorías. Agua: 30 ml por kilo, entre 1,5 y 3 litros. Valores nutricionales aproximados. Tus datos se guardan solo en este aparato.</p>
+<p class="small">Cálculo: fórmula de Mifflin-St Jeor por actividad, con el ajuste del ritmo elegido. Al perder peso se resta como mucho un 23 % de lo que gastas y nunca se baja de 1.500 kcal en hombres, 1.300 en mujeres ni de lo que tu cuerpo gasta en reposo. Proteína: 1,8 g por kilo. Grasa: 28 % de las calorías. Agua: 30 ml por kilo, entre 1,5 y 3 litros. Valores nutricionales aproximados. Con cuenta, tus datos se guardan en Firebase (Google) y otros usuarios no pueden verlos; quien administra la app sí podría. Sin cuenta, se quedan solo en este aparato.</p>
 
 </div></section>
 
@@ -363,11 +377,11 @@ async function push(){
  const out={};for(const k of KEYS){const v=js(k);if(!last||last[k]!==v)out[k]=v}
  if(!Object.keys(out).length)return;
  busy=true;told('Guardando en tu cuenta…');
- try{if(there)await ref.update(out);else await ref.set(out);there=true;last={...last,...out};keepLast();tries=0;told('Guardado en tu cuenta de Claude.')}
- catch(e){if(/invalid_argument|revoked|not_granted|capability|quota/.test(e?.code)){off=true;told(HERE)}else{tries++;told('Sin conexión con tu cuenta. Los cambios están en este aparato y se subirán solos.');setTimeout(()=>later(0),Math.min(60000,3000*2**tries))}}
+ try{if(there)await ref.update(out);else await ref.set(out);there=true;last={...last,...out};keepLast();tries=0;told('Guardado en tu cuenta.')}
+ catch(e){if(/permission-denied|invalid-argument|unauthenticated/.test(e?.code)){off=true;told('No se ha podido guardar en tu cuenta. Los cambios están en este aparato: cierra sesión y vuelve a entrar.')}else{tries++;told('Sin conexión con tu cuenta. Los cambios están en este aparato y se subirán solos.');setTimeout(()=>later(0),Math.min(60000,3000*2**tries))}}
  busy=false;later()}
 function take(c,all){for(const k of KEYS)if(k in c&&(all||!last||last[k]===js(k))){try{st[k]=JSON.parse(c[k])}catch(e){}}
- last={...last,...Object.fromEntries(KEYS.filter(k=>k in c).map(k=>[k,c[k]]))};keepLast();back=null;fill();draw();told('Guardado en tu cuenta de Claude.')}
+ last={...last,...Object.fromEntries(KEYS.filter(k=>k in c).map(k=>[k,c[k]]))};keepLast();back=null;fill();draw();told('Guardado en tu cuenta.')}
 function arrive(sn){
  if(sn.metadata?.fromCache||sn.metadata?.hasPendingWrites)return;
  if(busy||document.activeElement?.matches?.('#have input,#f input')){held=sn;setTimeout(()=>{if(held==sn&&!busy&&!document.activeElement?.matches?.('#have input,#f input')){held=null;arrive(sn)}},1000);return}
@@ -376,15 +390,41 @@ function arrive(sn){
  const same=KEYS.every(k=>!(k in c)||c[k]===js(k));
  if(!seen&&!last&&!st.ex&&!same){clash=c;seen=true;$('clash').hidden=false;told('');st.tab='yo';tab();return}
  seen=true;take(c,!last);later()}
-async function connect(){
- const C=window.claude;if(!C?.use){told(HERE);return}
- told('Conectando con tu cuenta…');
+// --- Entrar con Google (Firebase). Esta configuración es pública por diseño: protegen los datos las reglas del servidor.
+const CFG={apiKey:"AIzaSyB9c4Dg8rTc4ep72v_y2ghm3TKvHxOsCqE",authDomain:"mi-plan-48e00.firebaseapp.com",projectId:"mi-plan-48e00",storageBucket:"mi-plan-48e00.firebasestorage.app",messagingSenderId:"580459640747",appId:"1:580459640747:web:c65f569d8d15e427dac4ee"};
+const SDK='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:(...k)=>{try{k.forEach(x=>localStorage.removeItem(x))}catch(e){}}};
+const wipe=()=>{off=true;clearTimeout(timer);ls.del('plan-peso-1','plan-peso-sync','plan-peso-uid','plan-peso-sin')};
+let A=null,auth=null,D=null,store=null,stop=null;
+const door=x=>{$('login').hidden=!x;document.body.style.overflow=x?'hidden':''};
+function account(u){
+ const x=$('acct');x.textContent='';
+ const add=(t,f,c)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;b.onclick=f;row.append(b);return b},row=document.createElement('div');row.className='row';
+ if(!u){add('Entrar con Google',enter,'main');x.append(row);return}
+ const p=document.createElement('p');p.textContent='Has entrado como '+(u.displayName||u.email)+'.';x.append(p,row);
+ add('Cerrar sesión',async()=>{await push();if(last&&KEYS.some(k=>js(k)!==last[k])&&!st.ex&&row.dataset.sure!='1'){row.dataset.sure='1';p.textContent='Hay cambios sin subir a tu cuenta y se perderán. Pulsa «Cerrar sesión» otra vez para salir igualmente.';return}stop?.();wipe();await A.signOut(auth);location.reload()});
+ const del=add('Borrar mi cuenta',()=>{
+  if(del.dataset.sure!='1'){del.dataset.sure='1';del.textContent='Sí, borrar todo';p.textContent='Se borrarán tu cuenta en esta app y todos tus datos. No se puede deshacer. Google te pedirá entrar otra vez para confirmarlo.';return}
+  A.reauthenticateWithPopup(u,new A.GoogleAuthProvider()).then(async()=>{stop?.();off=true;await D.deleteDoc(D.doc(store,'usuarios',u.uid));await A.deleteUser(u);wipe();location.reload()}).catch(e=>{p.textContent='No se ha podido borrar. Inténtalo otra vez.'})},'bad')}
+function enter(){
+ if(!auth){$('lerr').textContent='Sin conexión. Prueba otra vez en un momento.';return}
+ $('lerr').textContent='';const g=new A.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});
+ A.signInWithPopup(auth,g).catch(e=>{const c=e?.code||'';if(/closed-by-user|cancelled/.test(c))return;
+  const m=/blocked/.test(c)?'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes y prueba otra vez.':/network/.test(c)?'Sin conexión. Prueba otra vez en un momento.':'No se ha podido entrar. Prueba otra vez.';$('lerr').textContent=m;told(m)})}
+function open(u){
+ const old=ls.get('plan-peso-uid');if(old&&old!=u.uid){wipe();ls.set('plan-peso-uid',u.uid);location.reload();return}
+ ls.set('plan-peso-uid',u.uid);ls.del('plan-peso-sin');door(false);account(u);told('Conectando con tu cuenta…');
+ const d=D.doc(store,'usuarios',u.uid);ref={set:x=>D.setDoc(d,x),update:x=>D.updateDoc(d,x)};
  const slow=setTimeout(()=>{if(!seen)told('Aún no conecta con tu cuenta. Puedes seguir: los cambios están en este aparato.')},10000);
- try{const[db,user]=await Promise.all([C.use('db'),C.use('user')]),id=await user?.id();
-  if(!db||!id){clearTimeout(slow);told(HERE);return}
-  const d=db.doc('data/users/'+id+'/estado');ref=d;
-  d.onSnapshot(sn=>{if(!sn.metadata?.fromCache)clearTimeout(slow);arrive(sn)},()=>{clearTimeout(slow);off=true;told('Se ha perdido la conexión con tu cuenta. Los cambios se guardan en este aparato: cierra y abre la app para conectar.')})
- }catch(e){clearTimeout(slow);told(HERE)}}
+ stop=D.onSnapshot(d,{includeMetadataChanges:true},sn=>{if(!sn.metadata.fromCache)clearTimeout(slow);arrive({exists:sn.exists(),data:()=>sn.data(),metadata:sn.metadata})},()=>{clearTimeout(slow);off=true;told('Se ha perdido la conexión con tu cuenta. Los cambios se guardan en este aparato: cierra y abre la app.')})}
+async function connect(){
+ const known=ls.get('plan-peso-uid');told(known?'Conectando con tu cuenta…':HERE);door(!known&&!ls.get('plan-peso-sin'));
+ $('gin').onclick=enter;$('skip').onclick=()=>{ls.set('plan-peso-sin','1');door(false);account(null)};
+ try{
+  const[a,b,c]=await Promise.all(['app','auth','firestore'].map(x=>import(SDK+x+'.js')));
+  A=b;D=c;const app=a.initializeApp(CFG);auth=A.getAuth(app);auth.languageCode='es';store=D.getFirestore(app);
+  let cur=null;A.onAuthStateChanged(auth,u=>{$('gin').disabled=false;if(u){if(cur!=u.uid){cur=u.uid;open(u)}}else if(!cur){account(null);told(known?'Tu sesión ha caducado. Entra otra vez para seguir guardando en tu cuenta.':HERE)}})
+ }catch(e){told(known?'Sin conexión. Los cambios están en este aparato y se subirán cuando abras la app con internet.':HERE);$('lerr').textContent=known?'':'Sin conexión con Google. Puedes usar la app sin cuenta.'}}
 let first={};
 function tab(){const t=st.tab||(st.ex?'yo':'hoy');document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.tab==t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 function draw(){
