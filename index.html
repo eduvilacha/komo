@@ -93,7 +93,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}nav a{color:inherit;fo
 </svg>
 <p id="msg" role="status"></p>
 <button id="go" class="main tabonly" type="button">Ver mi menú</button>
-<nav><a href="#habitos">Qué hacer</a><a href="#menu">Menú</a><a href="#gustos">No me gusta</a><a href="#despensa">Despensa</a><a href="#shop">Compra</a><a href="#prog">Progreso</a></nav>
+<nav><a href="#habitos">Qué hacer</a><a href="#menu">Menú</a><a href="#gustos">No me gusta</a><a href="#despensa">Despensa</a><a href="#shop">Compra</a><a href="#deporte">Deporte</a><a href="#prog">Progreso</a></nav>
 </div></div></section>
 
 <section id="nop" class="band tabonly" hidden><div class="in"><h2>Aún no hay plan</h2><p style="margin:10px 0 16px">Revisa tus datos en la pestaña «Yo» para ver esta pantalla.</p><button class="main" data-tab="yo">Ir a mis datos</button></div></section>
@@ -119,18 +119,24 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}nav a{color:inherit;fo
 #hl{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
 #hl li{background:var(--bg);border-radius:12px;padding:8px 6px 8px 16px;display:flex;align-items:center;gap:10px}
 #hl .t{flex:1;padding:4px 0;font-size:17px;font-weight:700;overflow-wrap:anywhere}#hl small{display:block;font-size:13px;font-weight:500}
-#hl .x{margin:0;width:36px}#hl .yn{min-width:48px;padding:8px 10px}#hl .yn.no[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+#hl .x{margin:0;width:36px}
+#goals{background:var(--bg);border-radius:14px;padding:16px;margin:18px 0}#gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}#gh button{padding:6px 12px;font-size:14px}#gh div{display:flex;gap:6px}
+#gbars{display:flex;gap:clamp(2px,1%,10px);margin:16px 0 10px}#gbars div{flex:1;text-align:center;font-size:13px}#gbars i{display:flex;flex-direction:column;justify-content:flex-end;height:120px;border-radius:6px;background:var(--soft);overflow:hidden}#gbars i b{display:block;background:var(--red)}#gbars span{display:block;margin-top:5px;font-weight:700}#gbars .hoy span{text-decoration:underline}
+#hl .yn{min-width:48px;padding:8px 10px}#hl .yn.no[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
 </style>
 <section id="habitos" class="band" data-t="hoy"><div class="in"><h2>Cosas que tengo que hacer</h2>
 <p style="margin-top:8px">Responde sí o no a lo de hoy. Si te equivocas, pulsa otra vez para borrarlo. Mañana la lista empieza de nuevo.</p>
 <p id="hsum" style="font-weight:700;margin-top:10px" role="status"></p><ul id="hl"></ul>
 <form class="add" id="hf" autocomplete="off"><label>Añadir algo más<input id="hn" maxlength="80" placeholder="Cenar antes de las diez"></label><button class="main">Añadir</button></form>
+<div id="goals"><div id="gh"><h3>Metas cumplidas</h3><div><button data-span="7">7 días</button><button data-span="30">30 días</button></div></div>
+<div id="gbars" role="img"></div><p id="gtxt" class="small"></p></div>
 <div id="hsug"><p class="small" style="margin-top:16px">Ideas para añadir con un toque:</p><div class="row" id="hideas" style="margin-top:6px"></div></div></div></section>
 
 <style>
 #menu{background:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
 #days button{min-width:46px;padding:8px 10px}
+#bal{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px}#bal li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}#bal span{flex:1}#bal small{display:block;font-size:13px}#bal .no{color:var(--red)}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
 .meal{background:var(--bg);border-radius:14px;padding:18px;display:flex;flex-direction:column}
 .meal header{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:var(--red);margin-bottom:4px}
@@ -143,6 +149,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}nav a{color:inherit;fo
 <p style="margin-top:8px">Arroz, pasta, quinoa, avena, carne y pescado se pesan en crudo. Las legumbres, cocidas y escurridas.</p>
 <div class="row" id="days"></div><p id="tot" style="font-weight:700;margin-bottom:16px"></p>
 <div id="list"></div>
+<h3 style="margin-top:28px">Tu semana, ¿está equilibrada?</h3><p class="small" style="margin-top:6px">Comparada con las recomendaciones de la AESAN para adultos sanos. Cambia si cambias platos.</p><ul id="bal"></ul><p id="b12" style="font-weight:700" hidden>Con una dieta vegana necesitas un suplemento de vitamina B12, porque la comida no te la da. Consúltalo con tu médico o dietista.</p>
 <div class="row"><button id="orig" hidden>Volver al menú original</button></div>
 </div></section>
 
@@ -166,7 +173,8 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}nav a{color:inherit;fo
 #shop .add{grid-template-columns:minmax(0,1fr) auto}.empty{margin:18px 0;font-weight:500}
 @media(max-width:480px){#despensa .add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#despensa .add button,#despensa .add label:first-child{grid-column:span 2}}
 </style>
-<section id="despensa" class="band" data-t="despensa"><div class="in"><h2>Despensa: lo que tengo</h2>
+<div class="tabonly subs" data-t="compra" role="group" aria-label="Compra o despensa"><button data-sub="lista">Lista de la compra</button><button data-sub="despensa">Mi despensa</button></div>
+<section id="despensa" class="band" data-t="compra"><div class="in"><h2>Despensa: lo que tengo</h2>
 <p style="margin-top:8px">Apunta lo que hay en casa y se resta de la compra. Al marcar un plato como comido, sus ingredientes se descuentan de aquí.</p>
 <form class="add" id="pf" autocomplete="off"><label>Alimento<input id="pn" list="foods" placeholder="Arroz"></label><label>Cantidad<input id="pq" inputmode="decimal" placeholder="1"></label><label>Unidad<select id="pu"><option value="g">gramos</option><option value="kg">kilos</option><option value="ml">mililitros</option><option value="l">litros</option><option value="u">unidades</option><option value="p">paquetes o botes</option></select></label><button class="main">Añadir</button></form>
 <datalist id="foods"></datalist><p id="perr" role="status" style="margin-top:10px"></p><div class="row" id="which" hidden></div>
@@ -177,6 +185,28 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}nav a{color:inherit;fo
 <div class="row"><span id="moved" role="status"></span><button id="undo" hidden>Deshacer</button></div>
 <div class="row"><button id="copy" class="main">Copiar lista</button><button id="all">Lo he comprado todo</button></div>
 <form class="add" id="xf" autocomplete="off"><label>Añadir otra cosa<input id="xn" placeholder="Sal, papel de cocina…"></label><button>Añadir</button></form></div></section>
+<style>
+#deporte{background:var(--soft)}#deporte .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--bg);border-radius:14px;padding:18px}.card .n{font-size:38px}.card form{margin-top:12px;align-items:end}.card .bar{height:18px;border-radius:9px;margin:10px 0 6px}
+#sf,#gsf{grid-template-columns:minmax(0,1fr) auto}#ef{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}#ef button{grid-column:span 2;height:46px}#sf button{height:46px}
+#sl{list-style:none;padding:0;margin:12px 0 0}#sl li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);min-height:50px}#sl span{flex:1}#sl small{display:block;font-size:13px}
+#sbars{display:flex;gap:6px;margin:14px 0 8px}#sbars div{flex:1;text-align:center;font-size:13px}#sbars i{display:flex;flex-direction:column;justify-content:flex-end;height:110px;border-radius:6px;background:var(--soft);overflow:hidden}#sbars i b{display:block;background:var(--red)}#sbars span{display:block;margin-top:5px;font-weight:700}#sbars .hoy span{text-decoration:underline}
+#mday{max-width:220px;margin-top:14px}
+</style>
+<section id="deporte" class="band" data-t="mover"><div class="in"><h2>Deporte y pasos</h2>
+<p style="margin-top:8px">Apunta lo que te mueves. Con varios días apuntados, la app te propone ajustar tu nivel de actividad y el menú cambia con él.</p>
+<label id="mday">Día<input type="date" id="md"></label>
+<div class="two">
+<div class="card"><h3>Pasos</h3><p style="margin-top:6px"><span class="n" id="sn"></span> <span id="sg"></span></p><div class="bar"><i id="sb"></i></div>
+<form id="sf" autocomplete="off"><label>Pasos de ese día<input id="sp" inputmode="numeric" placeholder="7500"></label><button class="main">Guardar</button></form>
+<form id="gsf" autocomplete="off"><label>Mi meta de pasos<input id="stepGoal" inputmode="numeric"></label></form>
+<p class="small" style="margin-top:10px">Mira tus pasos en la app Salud del iPhone. Una web no puede leerlos sola.</p></div>
+<div class="card"><h3>Ejercicio</h3>
+<form id="ef" autocomplete="off"><label>Qué has hecho<select id="et"></select></label><label>Minutos<input id="em" inputmode="numeric" placeholder="45"></label><button class="main">Añadir</button></form>
+<p id="merr" role="status" class="small" style="margin-top:8px"></p><ul id="sl"></ul></div>
+<div class="card"><h3>Tus últimos 7 días</h3><div id="sbars" role="img"></div><p id="stx"></p></div>
+<div class="card"><h3>Tu menú y tu deporte</h3><p id="mtx" style="margin-top:8px"></p><div class="row" style="margin-bottom:0"><button id="actb" class="main" hidden></button></div></div>
+</div></div></section>
 </div>
 
 <style>
@@ -197,7 +227,8 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}nav a{color:inherit;fo
 <p>Es una estimación para adultos sanos y no sustituye a un médico o dietista. No intentes perder peso si estás embarazada o dando el pecho sin hablarlo con tu médico. Consulta también antes si tienes diabetes, una enfermedad renal, cardiaca o digestiva, o tomas medicación.</p>
 <p>Si has perdido peso sin querer, o comer te genera angustia, habla con tu médico antes de seguir un plan.</p>
 <p>Con alergia o celiaquía, revisa siempre la etiqueta y las trazas. Entrenar fuerza 2 o 3 días por semana ayuda a cuidar el músculo, tanto si pierdes como si ganas peso.</p>
-<p class="small">Cálculo: fórmula de Mifflin-St Jeor por actividad, con el ajuste del ritmo elegido. Al perder peso se resta como mucho un 23 % de lo que gastas y nunca se baja de 1.500 kcal en hombres, 1.300 en mujeres ni de lo que tu cuerpo gasta en reposo. Proteína: 1,8 g por kilo. Grasa: 28 % de las calorías. Agua: 30 ml por kilo, entre 1,5 y 3 litros. Valores nutricionales aproximados. Con cuenta, tus datos se guardan en Firebase (Google) y otros usuarios no pueden verlos; quien administra la app sí podría. Sin cuenta, se quedan solo en este aparato.</p>
+<p><b>De dónde salen los menús.</b> Los platos los ha escrito una inteligencia artificial (Claude), no un dietista, y ningún profesional los ha revisado. La semana se reparte siguiendo las recomendaciones de la AESAN (2022). Los valores de los alimentos son aproximados.</p>
+<p class="small">Cálculo: fórmula de Mifflin-St Jeor por actividad, con el ajuste del ritmo elegido. Al perder peso se resta como mucho un 23 % de lo que gastas y nunca se baja de 1.500 kcal en hombres, 1.300 en mujeres ni de lo que tu cuerpo gasta en reposo. Proteína: 1,8 g por kilo. Grasa: 28 % de las calorías. Agua: 30 ml por kilo, entre 1,5 y 3 litros.  Con cuenta, tus datos se guardan en Firebase (Google) y otros usuarios no pueden verlos; quien administra la app sí podría. Sin cuenta, se quedan solo en este aparato.</p>
 
 </div></section>
 
@@ -208,9 +239,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:30px;background-ima
 .items li>select{padding:0 22px 0 8px;background-position:right 12px center,right 5px center}
 input[type=date]{appearance:none;-webkit-appearance:none}
 @media(max-width:680px){
-.tabonly{display:block}
+.tabonly{display:block}.subs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 16px 0;background:var(--bg)}.subs button{padding-inline:6px}
 body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-body[data-tab=hoy] [data-t]:not([data-t=hoy]),body[data-tab=menu] [data-t]:not([data-t=menu]),body[data-tab=compra] [data-t]:not([data-t=compra]),body[data-tab=despensa] [data-t]:not([data-t=despensa]),body[data-tab=yo] [data-t]:not([data-t=yo]),body[data-tab=yo] #nop{display:none}
+body[data-tab=hoy] [data-t]:not([data-t=hoy]),body[data-tab=menu] [data-t]:not([data-t=menu]),body[data-tab=compra] [data-t]:not([data-t=compra]),body[data-tab=mover] [data-t]:not([data-t=mover]),body[data-sub=lista] #despensa,body[data-sub=despensa] #shop,body[data-tab=yo] [data-t]:not([data-t=yo]),body[data-tab=yo] #nop{display:none}
 #tabs{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 #tabs button{border:0;border-radius:14px;padding:5px 0;min-height:54px;font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:inherit}
 #tabs button[aria-current=page]{background:var(--yolk)}
@@ -228,7 +259,7 @@ h1{font-size:32px}h2{font-size:27px}h3{font-size:19px}.band{padding:24px 16px}
 #notes{padding-bottom:36px}
 }
 </style>
-<div id="tabs" class="tabonly" role="navigation" aria-label="Pantallas"><button data-tab="hoy"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l3 3 5-6"/></svg>Hoy</button><button data-tab="menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2.5 2.5 0 0 0 5 0V3M9.500 3v18M17 21V3c-2.500 1.500-3 5-3 9h3"/></svg>Menú</button><button data-tab="compra"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.500l2.500 11h10l2-8H6.500"/><circle cx="9.500" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></svg>Compra</button><button data-tab="despensa"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v4H7zM6 7h12v14H6zM6 12h12"/></svg>Despensa</button><button data-tab="yo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-5 4-7 8-7s7.500 2 8 7"/></svg>Yo</button></div>
+<div id="tabs" class="tabonly" role="navigation" aria-label="Pantallas"><button data-tab="hoy"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l3 3 5-6"/></svg>Hoy</button><button data-tab="menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2.5 2.5 0 0 0 5 0V3M9.500 3v18M17 21V3c-2.500 1.500-3 5-3 9h3"/></svg>Menú</button><button data-tab="compra"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.500l2.500 11h10l2-8H6.500"/><circle cx="9.500" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></svg>Compra</button><button data-tab="mover"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6.500 6.500v11M6.500 12h11M17.500 6.500v11M21 10v4"/></svg>Deporte</button><button data-tab="yo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-5 4-7 8-7s7.500 2 8 7"/></svg>Yo</button></div>
 
 <script>
 {
@@ -241,7 +272,7 @@ cacah:['Crema de cacahuete',610,25,13,50,'n'],nueces:['Nueces',670,15,7,65,'n'],
 pan:['Pan integral',245,9.5,43,3,'g',['rebanada','rebanadas',40]],huevo:['Huevo',143,12.6,.7,9.7,'h',['huevo','huevos',55]],aguac:['Aguacate',160,2,2,15,'',['aguacate','aguacates',140]],aceite:['Aceite de oliva',900,0,0,100,'',['cucharada','cucharadas',10]],
 griego:['Yogur griego natural',115,5,4,9,'l'],batido:['Queso fresco batido',50,8,4,.2,'l'],queso:['Queso semicurado',380,24,1,31,'l'],miel:['Miel',320,.4,80,0,'a'],cacao:['Cacao puro',360,22,14,20,''],
 jamon:['Jamón serrano',240,31,0,13,'m'],pavof:['Fiambre de pavo',105,20,2,2,'m'],pollo:['Pechuga de pollo',110,23,0,1.8,'m'],pavo:['Pechuga de pavo',107,24,0,1.2,'m'],ternera:['Ternera picada magra',150,20.5,0,7.5,'m'],
-salmon:['Salmón',205,20,0,14,'f'],merluza:['Merluza',78,17,0,1,'f'],atun:['Atún en lata escurrido',116,26,0,1,'f'],
+salmon:['Salmón',205,20,0,14,'f'],merluza:['Merluza',78,17,0,1,'f'],atun:['Atún en lata escurrido',116,26,0,1,'f'],sardina:['Sardinas en lata escurridas',200,24,0,11.5,'f'],
 arroz:['Arroz',355,7,78,.8,''],pasta:['Pasta',355,12.5,71,1.7,'g'],quinoa:['Quinoa',368,14,57,6,''],patata:['Patata pelada',77,2,16,.1,''],boniato:['Boniato pelado',86,1.6,18,.1,''],tmaiz:['Tortillas de maíz',218,5.7,40,2.9,''],
 lent:['Lentejas cocidas',116,9,14,.5,''],garb:['Garbanzos cocidos',140,8,19,2.5,''],alub:['Alubias cocidas',115,8,15,.5,''],tofu:['Tofu firme',135,14,2,8,'s'],guis:['Guisantes',80,5.5,11,.4,''],coco:['Leche de coco',190,1.8,3,19,''],
 tomate:['Tomate',18,.9,3.5,.2,'',['tomate','tomates',120]],salsa:['Tomate triturado',28,1.4,5,.2,''],verd:['Verduras variadas',32,1.8,4.5,.3,''],espin:['Espinacas',23,2.9,1.4,.4,''],ensal:['Ensalada verde',18,1.3,2.5,.2,'']};
@@ -254,7 +285,7 @@ b:[['Batido de plátano, avena y cacahuete','Tritura todo un minuto. Puedes toma
 ['Batido de leche, plátano y aguacate','Tritura todo un minuto y sírvelo frío.',[['leche',350,'p'],['platano',120,'x'],['avena',45,'c'],['aguac',60,'f']]]],
 d:[['Gachas de avena con plátano','Cuece la avena en la leche 5 minutos y corona con el plátano y la crema.',[['avena',70,'c'],['leche',300,'p'],['platano',120,'x'],['cacah',20,'f']]],
 ['Tostadas con huevo y aguacate','Tuesta el pan, aplasta el aguacate encima y añade los huevos.',[['pan',100,'c'],['huevo',110,'p'],['aguac',60,'f'],['naranja',150,'x']]],
-['Yogur griego con avena y nueces','Mezcla todo en un bol. Mejor si reposa 10 minutos.',[['griego',250,'p'],['avena',60,'c'],['rojos',80,'x'],['nueces',15,'f'],['miel',15,'x']]],
+['Yogur griego con avena y nueces','Mezcla todo en un bol. Mejor si reposa 10 minutos.',[['griego',250,'p'],['avena',60,'c'],['rojos',120,'x'],['nueces',15,'f'],['miel',15,'x']]],
 ['Pan con tomate y jamón','Ralla el tomate sobre el pan tostado, aceite y jamón. La leche, aparte.',[['pan',120,'c'],['jamon',45,'p'],['tomate',80,'x'],['aceite',10,'f'],['leche',250,'x']]],
 ['Tostadas de queso con huevo','Haz los huevos en tortilla y sírvela sobre el pan con queso.',[['pan',110,'c'],['huevo',110,'p'],['queso',20,'f'],['platano',120,'x']]],
 ['Gachas con bebida de soja','Cuece la avena en la bebida y añade el plátano y la crema.',[['avena',75,'c'],['soja',350,'p'],['platano',120,'x'],['cacah',20,'f']]],
@@ -277,7 +308,10 @@ l:[['Arroz con pollo y verduras','Saltea el pollo y las verduras y mezcla con el
 ['Arroz con tofu salteado','Dora el tofu en dados y saltea con la verdura y el arroz.',[['arroz',90,'c'],['tofu',170,'p'],['verd',150,'x'],['aceite',10,'f']]],
 ['Pasta con boloñesa de lentejas','Calienta las lentejas con el tomate y mezcla con la pasta.',[['pasta',90,'c'],['lent',180,'p'],['salsa',150,'x'],['aceite',14,'f']]],
 ['Pavo con quinoa','Pavo a la plancha y quinoa cocida con la verdura.',[['quinoa',95,'c'],['pavo',150,'p'],['verd',150,'x'],['aceite',14,'f']]],
-['Alubias con arroz','Guisa las alubias con la verdura y sirve con el arroz.',[['alub',250,'p'],['arroz',65,'c'],['verd',120,'x'],['aceite',15,'f']]]],
+['Alubias con arroz','Guisa las alubias con la verdura y sirve con el arroz.',[['alub',250,'p'],['arroz',65,'c'],['verd',120,'x'],['aceite',15,'f']]],
+['Arroz con salmón y verduras','Saltea la verdura, añade el arroz cocido y el salmón a la plancha en trozos.',[['arroz',80,'c'],['salmon',140,'p'],['verd',200,'x'],['aceite',6,'f']]],
+['Ensalada de garbanzos y quinoa','Mezcla los garbanzos con la quinoa cocida, el tomate y el aceite.',[['garb',200,'p'],['quinoa',60,'c'],['tomate',200,'x'],['aceite',12,'f']]],
+['Pasta con tofu y verduras','Dora el tofu, saltea la verdura y mezcla con la pasta.',[['pasta',85,'c'],['tofu',150,'p'],['verd',200,'x'],['aceite',10,'f']]]],
 c:[['Tortilla de patatas con ensalada','Pocha la patata, cuaja con el huevo y acompaña con pan.',[['patata',200,'x'],['huevo',165,'p'],['pan',50,'c'],['ensal',100,'x'],['aceite',10,'f']]],
 ['Merluza con patatas','Patata cocida, merluza a la plancha y aceite en crudo.',[['merluza',190,'p'],['patata',320,'c'],['verd',150,'x'],['aceite',16,'f']]],
 ['Pollo al horno con boniato','Todo al horno a 200 °C: boniato 35 minutos, pollo 22, hasta que no quede rosa.',[['pollo',150,'p'],['boniato',300,'c'],['ensal',100,'x'],['aceite',14,'f']]],
@@ -286,7 +320,12 @@ c:[['Tortilla de patatas con ensalada','Pocha la patata, cuaja con el huevo y ac
 ['Arroz con huevo y guisantes','Saltea el arroz cocido con los guisantes y el huevo revuelto.',[['arroz',80,'c'],['huevo',165,'p'],['guis',100,'x'],['aceite',6,'f']]],
 ['Curry de garbanzos con arroz','Cuece los garbanzos en la leche de coco con curry 10 minutos.',[['garb',200,'p'],['arroz',60,'c'],['espin',100,'x'],['coco',80,'f']]],
 ['Quinoa con alubias y aguacate','Mezcla todo templado con lima y cilantro.',[['quinoa',70,'c'],['alub',180,'p'],['tomate',100,'x'],['aguac',80,'f']]],
-['Tofu con boniato','Boniato al horno 35 minutos y tofu dorado a la plancha.',[['tofu',170,'p'],['boniato',300,'c'],['ensal',100,'x'],['aceite',8,'f']]]]};
+['Tofu con boniato','Boniato al horno 35 minutos y tofu dorado a la plancha.',[['tofu',170,'p'],['boniato',300,'c'],['ensal',100,'x'],['aceite',8,'f']]],
+['Merluza con arroz y verduras','Cuece el arroz y haz la merluza y la verdura a la plancha.',[['merluza',190,'p'],['arroz',75,'c'],['verd',200,'x'],['aceite',14,'f']]],
+['Tostadas de sardinas y tomate','Pon las sardinas sobre el pan tostado con el tomate en rodajas.',[['pan',110,'c'],['sardina',80,'p'],['tomate',200,'x'],['aceite',6,'f']]],
+['Crema de verduras con garbanzos','Cuece y tritura la verdura. Sirve con los garbanzos dorados en la sartén y pan.',[['verd',250,'x'],['garb',170,'p'],['pan',70,'c'],['aceite',12,'f']]],
+['Tacos de alubias y aguacate','Calienta las alubias con especias y rellena las tortillas.',[['tmaiz',110,'c'],['alub',170,'p'],['tomate',150,'x'],['aguac',60,'f']]],
+['Revuelto de tofu con espinacas','Desmenuza el tofu y saltéalo con las espinacas y cúrcuma. Acompaña con pan.',[['tofu',180,'p'],['espin',200,'x'],['pan',90,'c'],['aceite',8,'f']]]]};
 const S={2:[['Comida','l',.54],['Cena','c',.46]],'2b':[['Comida','l',.41],['Batido, cuando te apetezca','b',.22],['Cena','c',.37]],3:[['Desayuno','d',.3],['Comida','l',.38],['Cena','c',.32]],4:[['Desayuno','d',.25],['Comida','l',.34],['Merienda','s',.16],['Cena','c',.25]],5:[['Desayuno','d',.22],['Media mañana','s',.13],['Comida','l',.29],['Merienda','s',.13],['Cena','c',.23]],6:[['Desayuno','d',.2],['Media mañana','s',.12],['Comida','l',.26],['Merienda','s',.12],['Cena','c',.2],['Antes de dormir','s',.1]]};
 const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const NO=[['g','Gluten'],['k','Lactosa'],['l','Leche (alergia)'],['h','Huevo'],['f','Pescado'],['n','Frutos secos y cacahuete'],['s','Soja']];
@@ -294,7 +333,7 @@ const BAN={o:'',p:'m',v:'mf',x:'mflha'};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const num=v=>parseFloat(String(v).replace(',','.'));
 const IDS=['aim','age','height','weight','sex','goal','act','pace','meals','diet'];
-let st={aim:'lose',age:'35',height:'178',weight:'84',sex:'h',goal:'77',act:'1.375',pace:'400',meals:'5',diet:'o',no:[],ex:1,sw:{},done:{},cup:{},train:{},log:[],adj:0,pan:{},pu:{},own:[],xtra:[],hate:[],noR:[],hab:['Reducir azúcares','Comer más lento'],hd:{},hx:{},day:(new Date().getDay()+6)%7};
+let st={aim:'lose',age:'35',height:'178',weight:'84',sex:'h',goal:'77',act:'1.375',pace:'400',meals:'5',diet:'o',no:[],ex:1,sw:{},done:{},cup:{},train:{},log:[],adj:0,pan:{},pu:{},own:[],xtra:[],hate:[],noR:[],hab:['Reducir azúcares','Comer más lento'],hd:{},hx:{},steps:{},sport:[],stepGoal:'8000',day:(new Date().getDay()+6)%7};
 
 function calc(s){
  const a=num(s.age),h=num(s.height),w=num(s.weight),g=num(s.goal);
@@ -309,30 +348,50 @@ function calc(s){
  const floor=Math.ceil(Math.max(bmr,tdee*.77,s.sex=='h'?1500:1300)/10)*10,d=mode=='gain'?+s.pace:mode=='keep'?0:-(bmi<25?250:Math.min(+s.pace,500));
  let k=Math.round((tdee+d+s.adj)/10)*10;if(mode=='lose')k=Math.max(k,Math.min(floor,Math.round(tdee/10)*10));
  const sur=k-tdee,p=Math.round(1.8*Math.min(w,25*(h/100)**2)),f=Math.round(k*.28/9);
- return{mode,low,floor,a,h,w,g,bmi,tdee,sur,k,p,f,c:Math.round((k-p*4-f*9)/4),water:Math.min(3,Math.max(1.5,w*.03))};
+ return{bmr,mode,low,floor,a,h,w,g,bmi,tdee,sur,k,p,f,c:Math.round((k-p*4-f*9)/4),water:Math.min(3,Math.max(1.5,w*.03))};
 }
 const bad=(s,t,i)=>R[t][i][2].filter(q=>s.hate.includes(q[0])).length+(s.noR.includes(R[t][i][0])?1:0);
 // dieta y alergias mandan siempre; si los gustos no dejan ningún plato, salen los que menos molestan
 function opts(s,t){const o=able(s,t),n=o.map(i=>bad(s,t,i)),m=Math.min(...n);return o.filter((_,k)=>n[k]==m)}
 function able(s,t){const ban=BAN[s.diet]+s.no.filter(x=>!'gk'.includes(x)).join('');return R[t].map((r,i)=>i).filter(i=>R[t][i][2].every(q=>!(s.meals[0]=='2'&&q[2]=='c'&&/patata|boniato/.test(q[0]))&&![...F[q[0]][5]].some(x=>ban.includes(x))))}
-function pick(s,d,i){const t=S[s.meals][i][1],o=opts(s,t),v=s.sw[d+'-'+i];return o.includes(v)?v:o[(d+i*2)%o.length]}
+// Grupos de cada plato, para repartir la semana según las recomendaciones de la AESAN (2022)
+const KIND={meat:['jamon','pavof','pollo','pavo','ternera'],proc:['jamon','pavof'],fish:['salmon','merluza','atun','sardina'],blue:['salmon','sardina'],leg:['lent','garb','alub','tofu'],egg:['huevo'],nut:['nueces','almen','cacah'],fruit:['platano','manzana','naranja','rojos'],veg:['verd','espin','ensal','tomate','salsa','guis']};
+const kinds=(t,i)=>Object.keys(KIND).filter(k=>R[t][i][2].some(q=>KIND[k].includes(q[0])));
+const over=(x,m)=>Math.max(0,x-m);
+let wk={};
+function week(s){
+ const key=JSON.stringify([s.meals,s.diet,s.no,s.hate,s.noR]);if(wk.key==key)return wk.A;
+ const T=S[s.meals],O=T.map(x=>opts(s,x[1])),A=DAYS.map((_,d)=>T.map((_,i)=>O[i][(d+i*2)%O[i].length])),KK={};for(const t in R)KK[t]=R[t].map((_,i)=>kinds(t,i));
+ const cost=()=>{const c={},n={};let x=0;A.forEach((D,d)=>{const day={};D.forEach((r,i)=>{const t=T[i][1],id=t+r;for(const k of KK[t][r])c[k]=(c[k]||0)+1;n[id]=(n[id]||0)+1;if(day[id])x+=12;day[id]=1;if(d&&A[d-1][i]==r)x+=5});});
+  for(const k in n)x+=1.5*(n[k]-1)**2;const g=k=>c[k]||0;
+  return x+8*over(g('meat'),3)+10*g('proc')+7*over(3,g('fish'))+3*over(g('fish'),4)+4*over(2,g('blue'))+7*over(4,g('leg'))+7*over(g('egg'),s.diet=='v'?4:2)+4*over(3,g('nut'))+over(g('nut'),7)};
+ let best=cost();for(let n=0;n<5;n++){let ch=0;for(let d=0;d<7;d++)for(let i=0;i<T.length;i++){let keep=A[d][i];for(const o of O[i]){A[d][i]=o;const c=cost();if(c<best-1e-9){best=c;keep=o;ch=1}}A[d][i]=keep}if(!ch)break}
+ wk={key,A};return A}
+function pick(s,d,i){const t=S[s.meals][i][1],o=opts(s,t),v=s.sw[d+'-'+i];return o.includes(v)?v:week(s)[d][i]}
 const val=(L,j)=>L.reduce((x,q)=>x+F[q.id][j]*q.g/100,0);
 const lim=(x,a,b)=>Math.min(b,Math.max(a,x));
 // ración máxima razonable por comida, en gramos; lo que falte se completa con acompañamientos
-const CAP={lent:280,garb:260,alub:280,arroz:120,pasta:130,quinoa:110,pan:120,tmaiz:160,patata:400,boniato:380,avena:90,huevo:165,tofu:200,pollo:200,pavo:200,ternera:180,salmon:180,merluza:250,atun:110,pavof:80,jamon:70,aguac:100,aceite:20,coco:120,queso:40,cacah:30,nueces:30,almen:30,pipas:30,griego:250,batido:300,leche:400,soja:400,bavena:400,miel:20};
+const CAP={lent:280,garb:260,alub:280,arroz:120,pasta:130,quinoa:110,pan:120,tmaiz:160,patata:400,boniato:380,avena:90,huevo:165,tofu:200,pollo:200,pavo:200,ternera:180,salmon:180,merluza:250,atun:110,sardina:110,pavof:80,jamon:70,aguac:100,aceite:20,coco:120,queso:40,cacah:30,nueces:30,almen:30,pipas:30,griego:250,batido:300,leche:400,soja:400,bavena:400,miel:20};
 const SIDE=[['pan',80],['platano',120],['griego',125],['nueces',25],['manzana',180],['almen',25],['aguac',70],['rojos',150],['pipas',25],['naranja',150]];
 const cap=id=>CAP[id]||1e4;
 const VEG=['verd','ensal','espin','tomate'];
-function solve(t,i,K,P,G,s,less){
+function solve(t,i,K,P,G,s,less,post){
  const L=R[t][i][2].map(([id,g,r])=>{if(less&&VEG.includes(id))g=Math.round(g*1.4/5)*5;return{id,b:g,g,r}});
- const fit=(r,j,T,a,b)=>{const q=L.find(x=>x.r==r);if(!q)return;const rest=val(L,j)-F[q.id][j]*q.g/100;q.g=lim((T-rest)/F[q.id][j]*100,q.b*a,Math.min(q.b*b,cap(q.id)));if(q.id=='huevo')q.g=Math.max(1,Math.round(q.g/55))*55};
+ // comida y cena: al menos 200 g de verdura; y fruta de postre si el día no llega a dos piezas
+ if(t=='l'||t=='c'){const V=L.filter(q=>KIND.veg.includes(q.id)),v=V.reduce((x,q)=>x+q.g,0);if(v&&v<200)V.forEach(q=>{q.g=q.b=Math.round(q.g*200/v/5)*5})}
+ if(post)L.push({id:post,b:FR[post],g:FR[post],r:'x',post:1});
+ const fit=(r,j,T,a,b)=>{const q=L.find(x=>x.r==r);if(!q)return;const rest=val(L,j)-F[q.id][j]*q.g/100;q.g=lim((T-rest)/F[q.id][j]*100,KIND.nut.includes(q.id)?Math.min(15,q.b):q.b*a,Math.min(q.b*b,cap(q.id)));if(q.id=='huevo')q.g=Math.max(1,Math.round(q.g/55))*55};
  for(let n=0;n<15;n++){fit('p',2,P,.5,1.8);fit('f',4,G,.4,2.5);fit('c',1,K,.35,2.6)}
  if(t!='s'){const no=BAN[s.diet]+s.no.filter(x=>!'gk'.includes(x)).join('');for(const[id,g]of less?[...SIDE.slice(1),SIDE[0]]:SIDE){const gap=K-val(L,1);if(gap<70)break;if(L.some(q=>q.id==id)||s.hate.includes(id)||[...F[id][5]].some(x=>no.includes(x)))continue;L.push({id,b:g,r:'e',g:Math.min(g,Math.max(g/2,gap/F[id][1]*100))})}}
- const eg=L.filter(q=>q.id=='huevo'||VEG.includes(q.id)),e=val(eg,1),z=lim((K-e)/(val(L,1)-e),.5,2);
+ const eg=L.filter(q=>q.id=='huevo'||q.post||KIND.veg.includes(q.id)),e=val(eg,1),z=lim((K-e)/(val(L,1)-e),.5,2);
  for(const q of L)if(!eg.includes(q)){q.g=Math.min(q.g*z,cap(q.id));const u=q.r=='f'||q.g<30?1:5;q.g=Math.max(u,Math.round(q.g/u)*u)}
  return{i,L,k:val(L,1),p:val(L,2),c:val(L,3),f:val(L,4)};
 }
-const dayPlan=(s,m,d)=>S[s.meals].map(([,t,x],i)=>solve(t,pick(s,d,i),m.k*x,m.p*x,m.f*x,s,m.mode=='lose'));
+const FR={manzana:180,naranja:150,platano:120,rojos:150};
+function dayPlan(s,m,d){
+ const T=S[s.meals],P=T.map((_,i)=>pick(s,d,i)),has=new Set(P.flatMap((r,i)=>R[T[i][1]][r][2].map(q=>q[0]).filter(x=>FR[x]))),free=Object.keys(FR).filter(x=>!s.hate.includes(x)&&!has.has(x));
+ let need=2-P.filter((r,i)=>R[T[i][1]][r][2].some(q=>FR[q[0]])).length,n=0;
+ return T.map(([,t,x],i)=>{let post;if(need>0&&(t=='l'||t=='c')&&free.length){post=free.splice((d+n++)%Math.min(2,free.length),1)[0];need--}return solve(t,P[i],m.k*x,m.p*x,m.f*x,s,m.mode=='lose',post)})}
 const label=id=>{const f=F[id];return f[0]+(st.no.includes('g')&&f[5]=='g'?' sin gluten':'')+(st.no.includes('k')&&f[5]=='l'?' sin lactosa':'')};
 const unit=q=>{const u=F[q.id][6];if(!u)return'';const n=Math.round(q.g/u[2]*2)/2;return n<.5?'':(q.id=='huevo'?'':'≈ ')+nf(n,1)+' '+(n<=1?u[0]:u[1])};
 const IDEAS=['Reducir azúcares','Comer más lento','No saltarme comidas','Beber toda el agua','Entrenar fuerza','Caminar 30 minutos','Dormir 7 u 8 horas','Dejar lista la comida de mañana'];
@@ -347,7 +406,7 @@ const UN={g:'g',kg:'kg',ml:'ml',l:'l',u:'uds.'},units=id=>['g','kg','ml','l','u'
 const base=id=>id=='huevo'?'u':liq(id)?'ml':'g';
 const am=(id,g)=>{const n=g/per(id,base(id));return id=='huevo'?Math.round(n)+' uds.':n>=1000?nf(n/1000,2)+(liq(id)?' l':' kg'):nf(n)+' '+base(id)};
 // tamaño habitual de un paquete, en gramos
-const PACK={huevo:660,pasta:500,arroz:1000,lent:400,garb:400,alub:400,avena:500,leche:1000,soja:1000,bavena:1000,aceite:920,pan:500,quinoa:500,tofu:250,atun:55,griego:125,batido:500,salsa:400,coco:400,miel:500,cacao:250,cacah:350,nueces:200,almen:200,pipas:150,tmaiz:200,guis:450,espin:300,ensal:200,verd:400,jamon:100,pavof:150,queso:250,rojos:300,salmon:250,merluza:400,pollo:500,pavo:400,ternera:500};
+const PACK={huevo:660,pasta:500,arroz:1000,lent:400,garb:400,alub:400,avena:500,leche:1000,soja:1000,bavena:1000,aceite:920,pan:500,quinoa:500,tofu:250,atun:55,sardina:85,griego:125,batido:500,salsa:400,coco:400,miel:500,cacao:250,cacah:350,nueces:200,almen:200,pipas:150,tmaiz:200,guis:450,espin:300,ensal:200,verd:400,jamon:100,pavof:150,queso:250,rojos:300,salmon:250,merluza:400,pollo:500,pavo:400,ternera:500};
 const LEG=['lent','garb','alub'];
 const words=x=>plain(x).replace(/leche de (soja|avena)/,'bebida de $1').replace(/\b(macarron(es)?|espaguetis?|spaghettis?|fideos?|tallarin(es)?|espirales|penne|plumas|lazos)\b/,'pasta').replace(/\b(judias?|frijol(es)?|habichuelas?)\b(?! verdes?)/,'alubias').replace(/carne picada/,'ternera picada').split(/[^a-zñ]+/).filter(w=>w&&!['de','en','la','el','con','integral','pardina','pardinas','seca','secas','seco','secos','cocida','cocidas','cocido','cocidos','bote','paquete','virgen','extra','molde','blanca','blancas','magra'].includes(w)).map(w=>w.replace(/(?<=[^aeiou])es$|s$/,''));
 const near=(a,b)=>{if(a==b)return true;if(a.length<5||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]==b[i])i++;return[[1,1],[1,0],[0,1]].some(([x,y])=>a.slice(i+x)==b.slice(i+y))};
@@ -363,7 +422,7 @@ const toPan=id=>{st.pan[id]=(st.pan[id]||0)+miss[id]};
 function save(){try{localStorage.setItem('plan-peso-1',JSON.stringify(st))}catch(e){}later()}
 // --- Copia en la cuenta: un documento privado por persona, un campo de texto JSON por dato.
 // last = lo último que coincidía con la cuenta; lo que difiere de last es un cambio hecho aquí.
-const KEYS=[...IDS,'no','ex','sw','done','cup','train','log','adj','adjD','pan','pu','own','xtra','hate','noR','hab','hd','hx'];
+const KEYS=[...IDS,'no','ex','sw','done','cup','train','log','adj','adjD','pan','pu','own','xtra','hate','noR','hab','hd','hx','steps','sport','stepGoal'];
 const js=k=>JSON.stringify(st[k]??null);
 let ref=null,seen=false,there=false,last=null,busy=false,timer=0,held=null,clash=null,off=false,tries=0;
 try{last=JSON.parse(localStorage.getItem('plan-peso-sync'))}catch(e){}
@@ -426,7 +485,29 @@ async function connect(){
   let cur=null;A.onAuthStateChanged(auth,u=>{$('gin').disabled=false;if(u){if(cur!=u.uid){cur=u.uid;open(u)}}else if(!cur){account(null);told(known?'Tu sesión ha caducado. Entra otra vez para seguir guardando en tu cuenta.':HERE)}})
  }catch(e){told(known?'Sin conexión. Los cambios están en este aparato y se subirán cuando abras la app con internet.':HERE);$('lerr').textContent=known?'':'Sin conexión con Google. Puedes usar la app sin cuenta.'}}
 let first={};
-function tab(){const t=st.tab||(st.ex?'yo':'hoy');document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.tab==t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function tab(){if(st.tab=='despensa'){st.tab='compra';st.sub='despensa'}const t=st.tab||(st.ex?'yo':'hoy');document.body.dataset.tab=t;document.body.dataset.sub=st.sub||'lista';document.querySelectorAll('[data-sub]').forEach(b=>b.tagName=='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.sub==(st.sub||'lista')));document.querySelectorAll('#tabs button').forEach(b=>b.dataset.tab==t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+// intensidad aproximada (MET) de cada ejercicio; pasos por minuto si ya suman en el contador
+const MOVE={fuerza:['Fuerza o gimnasio',4.5,0,1],caminar:['Caminar rápido',4.3,110],correr:['Correr',8.5,160],bici:['Bicicleta',6.5,0],natacion:['Natación',6,0],futbol:['Fútbol o baloncesto',7,0],padel:['Pádel o tenis',6,0],eliptica:['Elíptica',5,0],clase:['Clase dirigida o baile',5.5,0],yoga:['Yoga o pilates',2.8,0],suave:['Otro, suave',3,0],medio:['Otro, medio',5,0],duro:['Otro, intenso',8,0]};
+const LV=[['1.2','casi sin deporte'],['1.375','deporte 1 a 3 días'],['1.55','deporte 3 a 5 días'],['1.725','deporte 6 o 7 días']];
+const ago=x=>{const d=new Date();d.setDate(d.getDate()-x);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// gasto por encima de una vida sentada; no cuenta dos veces lo que ya va en los pasos
+function moved(d,w){const E=st.sport.filter(x=>x.d==d&&MOVE[x.t]);let k=0,sp=st.steps[d]||0;for(const x of E){if(x.t=='caminar'&&sp)continue;k+=(MOVE[x.t][1]-1)*w*x.m/60;if(x.t=='correr')sp=Math.max(0,sp-MOVE.correr[2]*x.m)}return k+Math.max(0,sp-3000)*.000375*w}
+function sport(m){
+ const t=today(),d=$('md').value||t,n=st.steps[d]||0,g=Math.max(1,num(st.stepGoal)||8000),D7=[6,5,4,3,2,1,0].map(ago);
+ $('sn').textContent=nf(n);$('sg').textContent=`de ${nf(g)} ${d==t?'hoy':'el '+ds(d)}`;$('sb').style.width=Math.min(100,n/g*100)+'%';if(document.activeElement!=$('stepGoal'))$('stepGoal').value=st.stepGoal;
+ const E=st.sport.filter(x=>x.d==d&&MOVE[x.t]);$('sl').innerHTML=E.map(x=>`<li><span><b>${MOVE[x.t][0]}</b><small>${nf(x.m)} minutos</small></span><button class="x" data-dsp="${esc(x.id)}" aria-label="Quitar ${MOVE[x.t][0]}">×</button></li>`).join('');
+ const mx=Math.max(g,...D7.map(x=>st.steps[x]||0));
+ $('sbars').innerHTML=D7.map(x=>{const v=st.steps[x]||0;return`<div class="${x==t?'hoy':''}" title="${ds(x)}: ${nf(v)} pasos">${v?nf(v/1000,1)+'k':'–'}<i><b style="height:${v/mx*100}%"></b></i><span>${'DLMXJVS'[new Date(x+'T12:00').getDay()]}</span></div>`}).join('');
+ const W=st.sport.filter(x=>D7.includes(x.d)&&MOVE[x.t]),min=W.reduce((a,x)=>a+x.m*(MOVE[x.t][1]>=6?2:MOVE[x.t][1]>=3?1:0),0),fu=new Set(W.filter(x=>MOVE[x.t][3]).map(x=>x.d)).size,sd=D7.filter(x=>st.steps[x]),av=sd.length?sd.reduce((a,x)=>a+st.steps[x],0)/sd.length:0;
+ const tx=(sd.length?`Media de ${nf(Math.round(av/100)*100)} pasos en los días apuntados. `:'')+`Ejercicio: ${nf(min)} minutos, contando doble el intenso; la OMS recomienda al menos 150 por semana. Fuerza: ${fu} ${fu==1?'día':'días'}; lo recomendado son 2 o más.`;$('stx').textContent=tx;$('sbars').setAttribute('aria-label','Pasos por día. '+tx);
+ // propuesta de nivel con los últimos 14 días, si hay al menos 5 días con datos
+ const D14=Array.from({length:14},(_,i)=>ago(i)),on=D14.filter(x=>st.steps[x]||st.sport.some(y=>y.d==x));let msg,v='';
+ if(on.length<5)msg=`Apunta al menos 5 días para que te proponga un ajuste. Llevas ${on.length}. Mientras, el menú usa el nivel que elegiste en «Yo»: ${LV.find(x=>x[0]==st.act)?.[1]}.`;
+ else{const span=Math.max(7,D14.indexOf(on[on.length-1])+1),f=1.2+on.reduce((a,x)=>a+moved(x,m.w),0)/span/m.bmr,b=LV.reduce((a,x)=>Math.abs(x[0]-f)<Math.abs(a[0]-f)?x:a);
+  if(b[0]==st.act)msg='Lo que te mueves encaja con el nivel que elegiste, así que tu menú ya lo tiene en cuenta. No hace falta comer más ni menos por un entreno suelto.';
+  else{v=b[0];msg=+b[0]>+st.act?`Te mueves más de lo que pusiste. Tu nivel sería «${b[1]}» y te conviene comer más para tener energía.`:`Te mueves menos de lo que pusiste. Tu nivel sería «${b[1]}» y las raciones serían algo menores.`}}
+ $('mtx').textContent=msg;$('actb').hidden=!v;$('actb').dataset.v=v;$('actb').textContent='Ajustar mi menú';
+}
 function draw(){
  const m=calc(st),t=today();save();
  tab();$('nop').hidden=!m.stop;$('go').hidden=!!m.stop;
@@ -455,17 +536,30 @@ function draw(){
   const P=dayPlan(st,m,st.day),sum=k=>P.reduce((x,q)=>x+q[k],0);
   $('tot').textContent=`${DAYS[st.day]}: ${nf(sum('k'))} kcal, ${nf(sum('p'))} g de proteína, ${nf(sum('c'))} g de carbohidratos y ${nf(sum('f'))} g de grasa.`;
   const gap=m.k-sum('k');if(gap>120)$('tot').textContent+=` Con raciones normales te quedas a ${nf(gap)} kcal de tu objetivo: reparte en más comidas para llegar.`;
-  $('list').innerHTML=P.map((q,i)=>{const[s,ty]=S[st.meals][i],r=R[ty][q.i],key=t+'|'+st.day+'-'+i;return`<article class="meal"><header><span>${s}</span><span>${nf(q.k)} kcal</span></header><h3>${r[0]}</h3><ul>${q.L.map(z=>`<li><span class="n">${nf(z.g)} ${/leche$|soja|bavena/.test(z.id)?'ml':'g'}</span><span>${label(z.id)}<small>${[z.r=='e'?'para acompañar':'',unit(z)].filter(Boolean).join(', ')}</small></span></li>`).join('')}</ul><p class="small">${r[1]}</p><footer><label class="tog"><input type="checkbox" id="done${i}" data-done="${key}" ${st.done[key]?'checked':''}>Comido</label><button data-sw="${i}" ${opts(st,ty).length<2?'hidden':''}>Cambiar plato</button><button class="bad" data-nr="${esc(r[0])}" aria-label="No me gusta: ${esc(r[0])}">No me gusta</button></footer></article>`}).join('');
+  $('list').innerHTML=P.map((q,i)=>{const[s,ty]=S[st.meals][i],r=R[ty][q.i],key=t+'|'+st.day+'-'+i;return`<article class="meal"><header><span>${s}</span><span>${nf(q.k)} kcal</span></header><h3>${r[0]}</h3><ul>${q.L.map(z=>`<li><span class="n">${nf(z.g)} ${/leche$|soja|bavena/.test(z.id)?'ml':'g'}</span><span>${label(z.id)}<small>${[z.post?'de postre':z.r=='e'?'para acompañar':'',unit(z)].filter(Boolean).join(', ')}</small></span></li>`).join('')}</ul><p class="small">${r[1]}</p><footer><label class="tog"><input type="checkbox" id="done${i}" data-done="${key}" ${st.done[key]?'checked':''}>Comido</label><button data-sw="${i}" ${opts(st,ty).length<2?'hidden':''}>Cambiar plato</button><button class="bad" data-nr="${esc(r[0])}" aria-label="No me gusta: ${esc(r[0])}">No me gusta</button></footer></article>`}).join('');
   const hoy=st.hd[t]||[],nos=st.hx[t]||[],dd=x=>{const d=new Date();d.setDate(d.getDate()-x);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},W7=[0,1,2,3,4,5,6].map(dd),nh=st.hab.filter(x=>hoy.includes(x)).length,left=st.hab.filter(x=>!hoy.includes(x)&&!nos.includes(x)).length;
+  $('goals').hidden=!st.hab.length&&!Object.keys(st.hd).length;
   $('hsum').textContent=!st.hab.length?'Tu lista está vacía. Añade lo primero que quieras cumplir.':nh==st.hab.length?'Hoy lo has cumplido todo.':`Hoy: ${nh} sí y ${st.hab.length-nh-left} no.${left?` Te ${left==1?'queda':'quedan'} ${left} por responder.`:''}`;
   $('hl').innerHTML=st.hab.map((x,i)=>{const n=W7.filter(d=>(st.hd[d]||[]).includes(x)).length,m=W7.filter(d=>(st.hx[d]||[]).includes(x)).length;return`<li><span class="t">${esc(x)}<small>${n+m?`En 7 días: ${n} sí, ${m} no`:'Sin respuestas todavía'}</small></span><button class="yn" id="hs-${i}" data-yes="${i}" aria-pressed="${hoy.includes(x)}" aria-label="Sí: ${esc(x)}">Sí</button><button class="yn no" id="hn-${i}" data-not="${i}" aria-pressed="${nos.includes(x)}" aria-label="No: ${esc(x)}">No</button><button class="x" data-dhab="${i}" aria-label="Quitar ${esc(x)}">×</button></li>`}).join('');
+  const N=st.span==30?30:7,DD=Array.from({length:N},(_,i)=>dd(N-1-i)).map(d=>{const y=(st.hd[d]||[]).length,n=(st.hx[d]||[]).length;return{d,y,n,tot:Math.max(y+n,d==t?st.hab.length:0)}}),any=DD.filter(x=>x.y+x.n),Y=any.reduce((x,q)=>x+q.y,0),all=any.reduce((x,q)=>x+q.y+q.n,0);
+  document.querySelectorAll('[data-span]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.span==N));
+  $('gbars').innerHTML=DD.map((x,i)=>{const w='DLMXJVS'[new Date(x.d+'T12:00').getDay()],h=x.tot?x.y/x.tot*100:0;return`<div class="${x.d==t?'hoy':''}" title="${ds(x.d)}: ${x.y} de ${x.tot}">${N==7?(x.y+x.n?x.y+'/'+x.tot:'–'):''}<i><b style="height:${h}%"></b></i>${N==7?`<span>${w}</span>`:i%7==1||x.d==t?`<span>${+x.d.slice(8)}</span>`:'<span>&nbsp;</span>'}</div>`}).join('');
+  let run=0;for(let i=0;i<400;i++){const d=dd(i),y=(st.hd[d]||[]).length,n=(st.hx[d]||[]).length;if(y&&!n&&(i||y>=st.hab.length))run++;else if(i)break}
+  const tx=all?`Has dicho sí ${Y} de ${all} veces (${Math.round(Y/all*100)} %) en los últimos ${N} días.`+(run>1?` Llevas ${run} días seguidos cumpliéndolo todo.`:''):'Responde sí o no a tus metas y aquí verás cuántas cumples cada día.';$('gtxt').textContent=tx;$('gbars').setAttribute('aria-label','Metas cumplidas por día. '+tx);
   const id=IDEAS.filter(x=>!st.hab.includes(x));$('hsug').hidden=!id.length;$('hideas').innerHTML=id.map(x=>`<button data-idea="${x}">${x}</button>`).join('');
+  sport(m);
   $('hates').innerHTML=st.hate.map(i=>`<button data-dh="${i}" aria-label="Volver a incluir ${F[i][0]}">${F[i][0]} ×</button>`).join('')+st.noR.map((n,i)=>`<button data-dr="${i}" aria-label="Volver a incluir ${esc(n)}">Plato: ${esc(n)} ×</button>`).join('');
   $('hates0').hidden=!!(st.hate.length+st.noR.length);
   const none=[...new Set(S[st.meals].filter(([,t])=>opts(st,t).some(i=>bad(st,t,i))).map(x=>x[0].split(',')[0].toLowerCase()))];
   $('few').textContent=none.length?'Con tu dieta y lo que has quitado no queda ningún plato para: '+none.join(', ')+'. Ahí verás alguno con algo que no te gusta. Vuelve a incluir algún alimento para arreglarlo.':'';
   $('orig').hidden=!Object.keys(st.sw).length;
-  const B={};for(let d=0;d<7;d++)for(const q of dayPlan(st,m,d))for(const z of q.L)B[z.id]=(B[z.id]||0)+z.g;
+  const B={},ct={};for(let d=0;d<7;d++)for(const q of dayPlan(st,m,d)){for(const z of q.L)B[z.id]=(B[z.id]||0)+z.g;for(const k in KIND)if(q.L.some(z=>KIND[k].includes(z.id)&&z.g>=(k=='nut'?12:20)))ct[k]=(ct[k]||0)+1}
+  const gr=k=>KIND[k].reduce((x,i)=>x+(B[i]||0),0),cn=k=>ct[k]||0,eggs=Math.round((B.huevo||0)/55),V=Math.round(gr('veg')/7/10)*10,rw=[['Verdura',nf(V)+' g al día','unos 450 g al día, en 3 raciones',V>=400?0:-1],['Fruta',nf(gr('fruit')/7/140,1)+' piezas al día','2 o 3 piezas al día',gr('fruit')/7>=245?0:-1],['Legumbres y tofu',cn('leg')+' veces','4 o más por semana',cn('leg')>=4?0:-1]];
+  if('op'.includes(st.diet))rw.push(['Pescado',cn('fish')+' veces','3 o más por semana, sobre todo azul',cn('fish')>=3?0:-1]);
+  if(st.diet=='o')rw.push(['Carne',cn('meat')+' veces','3 como mucho, poca procesada',cn('meat')<=3?0:1]);
+  if('op'.includes(st.diet))rw.push(['Huevos',eggs+' a la semana','hasta 4 a la semana',eggs<=4?0:1]);
+  rw.push(['Frutos secos',cn('nut')+' veces','3 o más por semana',cn('nut')>=3?0:-1]);
+  $('bal').innerHTML=rw.map(([a,b,c,e])=>`<li><span><b>${a}: ${b}</b><small>Recomendado: ${c}</small></span><b class="${e?'no':''}">${e<0?'Poco':e>0?'Demasiado':'Bien'}</b></li>`).join('');$('b12').hidden=st.diet!='x';
   if(st.buy){for(const i in st.buy)if(st.buy[i]&&B[i])st.pan[i]=(st.pan[i]||0)+B[i];delete st.buy}
   need=B;miss={};for(const i in B){const q=B[i]-(st.pan[i]||0),u=i=='huevo'?55:10*per(i,base(i));if(q>.5)miss[i]=Math.ceil(q/u-1e-6)*u}
   const az=(a,b)=>F[a][0].localeCompare(F[b][0],'es'),E=Object.keys(miss).sort(az),H=Object.keys(st.pan).filter(i=>F[i]).sort(az);
@@ -520,7 +614,7 @@ function start(d){
  if(d&&d.age!==undefined)st={...st,...d};
  st.own=st.own.filter(o=>{const f=find(o.n);if(!f.sure||!o.q)return true;const i=f.ids[0],[v,u]=parse(o.q,base(i)),g=v*per(i,u);if(!(g>0))return true;st.pan[i]=(st.pan[i]||0)+g;st.pu[i]=u;return false});
  let h='';for(let i=0;i<=5;i++){const a=(i*54-135)*Math.PI/180,s=Math.sin(a),c=-Math.cos(a);h+=`<path d="M${220+s*82} ${300+c*82}L${220+s*92} ${300+c*92}" stroke="#35102c" stroke-width="3"/><text x="${220+s*68}" y="${305+c*68}">${i}000</text>`.replace('>0000<','>0<')}
- $('ticks').innerHTML=h;$('wd').value=$('wd').max=today();for(const k in st.done)if(!k.startsWith(today()))delete st.done[k];st.tab=st.tab||(st.ex?'yo':'hoy');first=Object.fromEntries(KEYS.map(k=>[k,js(k)]));fill();draw();connect();
+ $('ticks').innerHTML=h;$('wd').value=$('wd').max=$('md').value=$('md').max=today();st.sport=(st.sport||[]).filter(x=>x.d>=ago(120));for(const k in st.done)if(!k.startsWith(today()))delete st.done[k];st.tab=st.tab||(st.ex?'yo':'hoy');first=Object.fromEntries(KEYS.map(k=>[k,js(k)]));fill();draw();connect();
 }
 $('useCloud').addEventListener('click',()=>{const c=clash;clash=null;$('clash').hidden=true;take(c,true);later()});
 $('useHere').addEventListener('click',()=>{last={...clash};clash=null;$('clash').hidden=true;later(0)});
@@ -548,6 +642,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id=='undo'){[st.pan,st.own,st.xtra]=JSON.parse(back);back=null}
  else if(b.id=='all'){keep();Object.keys(miss).forEach(toPan);st.own.push(...st.xtra.map(n=>({n,q:''})));st.xtra=[];$('moved').textContent='Toda la compra está en tu despensa.'}
  else if(d.yes||d.not){const x=st.hab[+(d.yes||d.not)],[a,z]=d.yes?['hd','hx']:['hx','hd'],on=(st[a][t]||[]).includes(x);st[z][t]=(st[z][t]||[]).filter(y=>y!=x);st[a][t]=(st[a][t]||[]).filter(y=>y!=x);if(!on)st[a][t].push(x);sel='#'+b.id}
+ else if(d.sub){st.sub=d.sub;save();tab();return}
+ else if(d.dsp){st.sport=st.sport.filter(x=>x.id!=d.dsp)}
+ else if(b.id=='actb'){st.act=b.dataset.v;$('act').value=st.act;st.adjD=t}
+ else if(d.span)st.span=+d.span;
  else if(d.dhab)st.hab.splice(+d.dhab,1);
  else if(d.idea)st.hab.push(d.idea);
  else if(d.nr){st.noR.push(d.nr);$('gerr').textContent='Quitado: '+d.nr+'.'}
@@ -580,9 +678,17 @@ $('pf').addEventListener('submit',e=>{e.preventDefault();const n=$('pn').value.t
  const f=find(n);$('which').hidden=true;if(f.sure||!f.ids.length)return put(f.ids[0]);
  ask('¿Cuál de estos es?',[...f.ids.map(i=>[label(i),()=>put(i)]),['Es otra cosa',()=>put(null)]])});
 $('which').addEventListener('click',e=>{const b=e.target.closest('button');if(b)acts[+b.dataset.is]()});
-const GR=[[/^pescados?$/,['salmon','merluza','atun']],[/^carnes?$/,Object.keys(F).filter(i=>F[i][5]=='m')],[/^(legumbres?)$/,LEG],[/^frutas?$/,['platano','manzana','naranja','rojos']],[/^(verduras?|vegetales)$/,['verd','espin','ensal','guis','tomate']],[/^frutos secos$/,['nueces','almen','cacah']],[/^lacteos?$/,Object.keys(F).filter(i=>F[i][5]=='l')],[/^pavo$/,['pavo','pavof']]];
+const GR=[[/^pescados?$/,['salmon','merluza','atun','sardina']],[/^carnes?$/,Object.keys(F).filter(i=>F[i][5]=='m')],[/^(legumbres?)$/,LEG],[/^frutas?$/,['platano','manzana','naranja','rojos']],[/^(verduras?|vegetales)$/,['verd','espin','ensal','guis','tomate']],[/^frutos secos$/,['nueces','almen','cacah']],[/^lacteos?$/,Object.keys(F).filter(i=>F[i][5]=='l')],[/^pavo$/,['pavo','pavof']]];
 let gacts=[];
 function hate(ids){st.hate=[...new Set([...st.hate,...ids])];$('gask').hidden=true;$('gn').value='';draw();$('gerr').textContent='Quitado del menú y de la compra: '+ids.map(i=>F[i][0].toLowerCase()).join(', ')+'.';$('gn').focus()}
+$('et').innerHTML=Object.entries(MOVE).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+const mday=()=>{const d=$('md').value,t=today();return d&&d<=t?d:t};
+$('md').addEventListener('change',()=>{$('md').value=mday();$('sp').value='';draw()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'){$('md').value=$('md').max=today();draw()}});
+$('sf').addEventListener('submit',e=>{e.preventDefault();const n=Math.round(num($('sp').value.replace(/[.\s](?=\d{3})/g,'')));if(!(n>=0&&n<=100000)){$('merr').textContent='';$('sg').textContent='Escribe un número de pasos válido.';return}if(n)st.steps[mday()]=n;else delete st.steps[mday()];$('sp').value='';$('sp').blur();draw()});
+$('gsf').addEventListener('submit',e=>e.preventDefault());$('stepGoal').addEventListener('change',e=>{const n=num(e.target.value.replace(/[.\s](?=\d{3})/g,''));st.stepGoal=String(n>=1000&&n<=50000?Math.round(n):8000);e.target.value=st.stepGoal;draw()});
+$('ef').addEventListener('submit',e=>{e.preventDefault();const n=Math.round(num($('em').value)),d=mday();if(!(n>0&&n<=600)){$('merr').textContent='Escribe los minutos, entre 1 y 600.';return}
+ st.sport.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),d,t:$('et').value,m:n});if(d==today()&&n>=30&&$('et').value!='caminar'&&$('et').value!='yoga')st.train={[d]:true};$('em').value='';$('em').blur();$('merr').textContent='Añadido.'+(d==today()&&st.train[d]?' He sumado medio litro a tu agua de hoy.':'');draw()});
 $('hf').addEventListener('submit',e=>{e.preventDefault();const n=$('hn').value.trim();if(!n)return;if(!st.hab.some(x=>plain(x)==plain(n)))st.hab.push(n);$('hn').value='';draw();$('hn').focus()});
 $('gf').addEventListener('submit',e=>{e.preventDefault();const n=$('gn').value.trim();if(!n)return;$('gask').hidden=true;
  const g=GR.find(x=>x[0].test(plain(n)));if(g)return hate(g[1]);
