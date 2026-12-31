@@ -45,12 +45,13 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}nav a{color:inherit;fo
 #login{position:fixed;inset:0;z-index:20;background:var(--yolk);overflow:auto;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 24px}
 #login>div{width:100%;max-width:400px}#login img{width:96px;height:96px;border-radius:22px;display:block;margin-bottom:20px}
 #login button{width:100%;min-height:52px;margin-top:12px}#login p{margin-top:10px}#gin,#gin2{display:flex;align-items:center;justify-content:center;gap:10px}
-#gin,#gin2{background:#fff;color:#1f1f1f;border-color:#1f1f1f}button:disabled{opacity:.6}#login .plain{border:0;text-decoration:underline;font-weight:500;margin-top:4px}
+#gin,#gin2{background:#fff;color:#1f1f1f;border-color:#1f1f1f}button:disabled{opacity:.6}#login .keep{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;font-weight:500;font-size:15px}#login .plain{border:0;text-decoration:underline;font-weight:500;margin-top:4px}
 #acct{margin-top:8px}#acct .row{margin:8px 0 0}
 </style>
 <div id="login" role="dialog" aria-label="Entrar" hidden><div><img src="icono-180.png" alt=""><h1>Komo</h1>
 <p>Tu menú con gramos, tu despensa y tus pesos, en cualquier aparato.</p>
 <button id="gin" type="button" disabled><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.200-3.100-.400-4.500H24v9h12.900c-.600 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg> Entrar con Google</button>
+<label class="keep"><input type="checkbox" id="keep">Mantener la sesión abierta en este aparato</label>
 <p id="lerr" role="status" style="font-weight:700"></p>
 <button id="skip" type="button" class="plain">Usar sin cuenta, solo en este aparato</button>
 <p class="small">Al entrar, aceptas que se guarden tu nombre y correo de Google y lo que apuntes aquí: peso, altura, alergias, comidas y despensa. Se usa solo para que la app funcione. Se guarda en Firebase, de Google, con la base de datos en Europa. Otros usuarios no pueden verlo; quien administra la app sí podría. Puedes borrarlo todo desde la pestaña «Yo». Solo para mayores de 18 años.</p></div></div>
@@ -454,6 +455,11 @@ const CFG={apiKey:"AIzaSyB9c4Dg8rTc4ep72v_y2ghm3TKvHxOsCqE",authDomain:"mi-plan-
 const SDK='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:(...k)=>{try{k.forEach(x=>localStorage.removeItem(x))}catch(e){}}};
 const wipe=()=>{off=true;clearTimeout(timer);ls.del('plan-peso-1','plan-peso-sync','plan-peso-uid','plan-peso-sin')};
+// Sin «mantener la sesión», cada vez que se abre la app hay que entrar, y la copia local ya subida se borra.
+const ses={get:()=>{try{return sessionStorage.getItem('komo-s')}catch(e){return null}},set:()=>{try{sessionStorage.setItem('komo-s','1')}catch(e){}}};
+const keeps=()=>ls.get('plan-peso-keep')=='1';
+const synced=()=>{try{const x=JSON.parse(ls.get('plan-peso-1')),l=JSON.parse(ls.get('plan-peso-sync'));return!x||x.ex==1||(!!l&&KEYS.every(k=>x[k]===undefined||JSON.stringify(x[k])===l[k]))}catch(e){return false}};
+const lockUp=()=>{if(ls.get('plan-peso-uid')&&!keeps()&&!ses.get()&&synced())ls.del('plan-peso-1','plan-peso-sync')};
 let A=null,auth=null,D=null,store=null,stop=null;
 const door=x=>{$('login').hidden=!x;document.body.style.overflow=x?'hidden':''};
 function account(u){
@@ -471,19 +477,24 @@ function enter(){
  A.signInWithPopup(auth,g).catch(e=>{const c=e?.code||'';if(/closed-by-user|cancelled/.test(c))return;
   const m=/blocked/.test(c)?'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes y prueba otra vez.':/network/.test(c)?'Sin conexión. Prueba otra vez en un momento.':'No se ha podido entrar. Prueba otra vez.';$('lerr').textContent=m;told(m)})}
 function open(u){
- const old=ls.get('plan-peso-uid');if(old&&old!=u.uid){wipe();ls.set('plan-peso-uid',u.uid);location.reload();return}
- ls.set('plan-peso-uid',u.uid);ls.del('plan-peso-sin');door(false);account(u);told('Conectando con tu cuenta…');
+ const old=ls.get('plan-peso-uid');if(old&&old!=u.uid){ses.set();wipe();ls.set('plan-peso-uid',u.uid);location.reload();return}
+ ses.set();ls.set('plan-peso-uid',u.uid);ls.del('plan-peso-sin');door(false);account(u);told('Conectando con tu cuenta…');
  const d=D.doc(store,'usuarios',u.uid);ref={set:x=>D.setDoc(d,x),update:x=>D.updateDoc(d,x)};
  const slow=setTimeout(()=>{if(!seen)told('Aún no conecta con tu cuenta. Puedes seguir: los cambios están en este aparato.')},10000);
  stop=D.onSnapshot(d,{includeMetadataChanges:true},sn=>{if(!sn.metadata.fromCache)clearTimeout(slow);arrive({exists:sn.exists(),data:()=>sn.data(),metadata:sn.metadata})},()=>{clearTimeout(slow);off=true;told('Se ha perdido la conexión con tu cuenta. Los cambios se guardan en este aparato: cierra y abre la app.')})}
 async function connect(){
- const known=ls.get('plan-peso-uid');told(known?'Conectando con tu cuenta…':HERE);door(!known&&!ls.get('plan-peso-sin'));
- $('gin').onclick=enter;$('skip').onclick=()=>{ls.set('plan-peso-sin','1');door(false);account(null)};
+ const known=ls.get('plan-peso-uid');told(known?'Conectando con tu cuenta…':HERE);door(known||!ls.get('plan-peso-sin'));
+ $('keep').checked=keeps();$('keep').onchange=()=>{ls.set('plan-peso-keep',$('keep').checked?'1':'0');A?.setPersistence(auth,$('keep').checked?A.browserLocalPersistence:A.browserSessionPersistence).catch(()=>{})};
+ $('gin').onclick=enter;$('skip').onclick=()=>{
+  if(!known){ls.set('plan-peso-sin','1');door(false);account(null);return}
+  if(!synced()&&$('skip').dataset.sure!='1'){$('skip').dataset.sure='1';$('lerr').textContent='En este aparato hay cambios sin subir a la cuenta y se borrarían. Pulsa otra vez para seguir sin cuenta.';return}
+  wipe();ls.set('plan-peso-sin','1');location.reload()};
  try{
   const[a,b,c]=await Promise.all(['app','auth','firestore'].map(x=>import(SDK+x+'.js')));
   A=b;D=c;const app=a.initializeApp(CFG);auth=A.getAuth(app);auth.languageCode='es';store=D.getFirestore(app);
-  let cur=null;A.onAuthStateChanged(auth,u=>{$('gin').disabled=false;if(u){if(cur!=u.uid){cur=u.uid;open(u)}}else if(!cur){account(null);told(known?'Tu sesión ha caducado. Entra otra vez para seguir guardando en tu cuenta.':HERE)}})
- }catch(e){told(known?'Sin conexión. Los cambios están en este aparato y se subirán cuando abras la app con internet.':HERE);$('lerr').textContent=known?'':'Sin conexión con Google. Puedes usar la app sin cuenta.'}}
+  await A.setPersistence(auth,keeps()?A.browserLocalPersistence:A.browserSessionPersistence);if(!keeps()&&!ses.get())await A.signOut(auth);
+  let cur=null;A.onAuthStateChanged(auth,u=>{$('gin').disabled=false;if(u){if(cur!=u.uid){cur=u.uid;open(u)}}else if(!cur){account(null);told(HERE);if(known)door(true)}})
+ }catch(e){if(known&&(keeps()||ses.get()))door(false);$('gin').disabled=true;told(known?'Sin conexión. Los cambios están en este aparato y se subirán cuando abras la app con internet.':HERE);$('lerr').textContent=known?'Sin conexión. Necesitas internet para entrar.':'Sin conexión con Google. Puedes usar la app sin cuenta.'}}
 let first={};
 function tab(){if(st.tab=='despensa'){st.tab='compra';st.sub='despensa'}const t=st.tab||(st.ex?'yo':'hoy');document.body.dataset.tab=t;document.body.dataset.sub=st.sub||'lista';document.querySelectorAll('[data-sub]').forEach(b=>b.tagName=='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.sub==(st.sub||'lista')));document.querySelectorAll('#tabs button').forEach(b=>b.dataset.tab==t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 // intensidad aproximada (MET) de cada ejercicio; pasos por minuto si ya suman en el contador
@@ -610,6 +621,7 @@ function prog(m){
 }
 function fill(){IDS.forEach(i=>{if(document.activeElement!=$(i))$(i).value=st[i]});$('no').innerHTML=NO.map(([k,n])=>`<label><input type="checkbox" id="no-${k}" data-no="${k}" ${st.no.includes(k)?'checked':''}>${n}</label>`).join('')}
 function start(d){
+ lockUp();if(!ls.get('plan-peso-sync'))last=null;
  try{const x=JSON.parse(localStorage.getItem('plan-peso-1'));if(x){if(!x.aim){x.adj=0;if(x.ex)for(const i of['age','height','weight','goal'])delete x[i]}st={...st,...x,day:st.day}}}catch(e){}
  if(d&&d.age!==undefined)st={...st,...d};
  st.own=st.own.filter(o=>{const f=find(o.n);if(!f.sure||!o.q)return true;const i=f.ids[0],[v,u]=parse(o.q,base(i)),g=v*per(i,u);if(!(g>0))return true;st.pan[i]=(st.pan[i]||0)+g;st.pu[i]=u;return false});
